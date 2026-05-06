@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Products Catalog</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h1>Products Catalog</h1>
+
+    <table>
+        <tr>
+            <th>Product Image</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Description</th>
+        </tr>
+
+        <tr>
+            <td><img src="https://via.placeholder.com/100"></td>
+            <td>Headphones</td>
+            <td>Rs. 7,999</td>
+            <td>Noise cancellation headphones</td>
+        </tr>
+
+        <tr>
+            <td><img src="https://via.placeholder.com/100"></td>
+            <td>Smartwatch</td>
+            <td>Rs. 12,999</td>
+            <td>Fitness tracking smartwatch</td>
+        </tr>
+
+        <tr>
+            <td><img src="https://via.placeholder.com/100"></td>
+            <td>Gaming Mouse</td>
+            <td>Rs. 2,499</td>
+            <td>Ergonomic gaming mouse</td>
+        </tr>
+
+        <tr>
+            <td><img src="https://via.placeholder.com/100"></td>
+            <td>Laptop Stand</td>
+            <td>Rs. 1,999</td>
+            <td>Adjustable aluminum stand</td>
+        </tr>
+
+        <tr>
+            <td><img src="https://via.placeholder.com/100"></td>
+            <td>Keyboard</td>
+            <td>Rs. 3,499</td>
+            <td>Mechanical keyboard</td>
+        </tr>
+    </table>
+
+    <br>
+
+    <button onclick="previousPage()">Previous</button>
+    <button onclick="nextPage()">Next</button>
+
+    <script>
+        let currentPage = 1;
+        const rowsPerPage = 3;
+
+        function showPage(page) {
+            let table = document.querySelector("table");
+            let rows = table.getElementsByTagName("tr");
+
+            // Hide all rows except heading
+            for (let i = 1; i < rows.length; i++) {
+                rows[i].style.display = "none";
+            }
+
+            let start = (page - 1) * rowsPerPage + 1;
+            let end = start + rowsPerPage - 1;
+
+            // Show required rows
+            for (let i = start; i <= end && i < rows.length; i++) {
+                rows[i].style.display = "";
+            }
+        }
+
+        function nextPage() {
+            let totalRows = document.querySelector("table").rows.length - 1;
+
+            if (currentPage * rowsPerPage < totalRows) {
+                currentPage++;
+                showPage(currentPage);
+            }
+        }
+
+        function previousPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                showPage(currentPage);
+            }
+        }
+
+        window.onload = function () {
+            showPage(currentPage);
+        };
+    </script>
+
+</body>
+
+</html>
